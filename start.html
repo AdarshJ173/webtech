@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Acoustic Swarm - Quick Start</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        .info-box {
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #2196F3;
+        }
+        .info-box h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+        .info-box p, .info-box ul {
+            color: #555;
+            line-height: 1.6;
+        }
+        .info-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        .info-box li {
+            margin-bottom: 8px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .feature {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+        .feature h4 {
+            color: #2196F3;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .feature p {
+            color: #666;
+            font-size: 14px;
+        }
+        .launch-button {
+            display: block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 30px 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .launch-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .warning {
+            background: #fff3cd;
+            border-left-color: #FF9800;
+            color: #856404;
+        }
+        .warning p {
+            color: #856404;
+        }
+        .tech-stack {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .tech-badge {
+            background: #2196F3;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌊 Smart Acoustic Swarm for Urban Water</h1>
+        <p class="subtitle">Float-and-Listen Leak Localization System</p>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">2-5m</div>
+                <div class="stat-label">Localization Accuracy</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">30-40%</div>
+                <div class="stat-label">NRW Reduction Target</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Simulation Ready</div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>📋 System Overview</h3>
+            <p>This web application simulates a Smart Acoustic Swarm system for detecting water leaks in urban distribution networks. Low-cost floating micro-probes travel through water mains, collect acoustic and pressure data, and use cross-correlation algorithms to precisely locate leaks.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>⚙️ Technology Stack</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">PHP</span>
+                <span class="tech-badge">Canvas API</span>
+                <span class="tech-badge">JSON</span>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h4>🎯 Real-Time Visualization</h4>
+                <p>Interactive pipe network with animated floaters, leaks, and sensor data</p>
+            </div>
+            <div class="feature">
+                <h4>🎵 Acoustic Analysis</h4>
+                <p>Live waveform display with anomaly detection and frequency monitoring</p>
+            </div>
+            <div class="feature">
+                <h4>📈 Pressure Monitoring</h4>
+                <p>Continuous pressure tracking with transient event detection</p>
+            </div>
+            <div class="feature">
+                <h4>🔗 Cross-Correlation</h4>
+                <p>Time Delay Cross-Correlation (TDCC) for precise leak localization</p>
+            </div>
+            <div class="feature">
+                <h4>⚠️ Leak Detection</h4>
+                <p>Automatic detection with severity classification and recommendations</p>
+            </div>
+            <div class="feature">
+                <h4>📊 KPI Dashboard</h4>
+                <p>Real-time metrics including accuracy, NRW reduction, and cost efficiency</p>
+            </div>
+        </div>
+
+        <div class="info-box warning">
+            <h3>⚡ Quick Start</h3>
+            <p><strong>For PHP Backend Support:</strong></p>
+            <ul>
+                <li>Ensure PHP is installed on your system</li>
+                <li>Run: <code>php -S localhost:8000</code> in the webtech directory</li>
+                <li>Then click the button below to launch the dashboard</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>For HTML-Only Mode:</strong></p>
+            <ul>
+                <li>Simply open index.html directly in your browser</li>
+                <li>Backend API features will not be available but simulation will work</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="launch-button">🚀 Launch Dashboard</a>
+
+        <div class="info-box">
+            <h3>🎮 How to Use</h3>
+            <ul>
+                <li><strong>Deploy Floater:</strong> Click "Deploy New Floater" to add micro-probes to the network</li>
+                <li><strong>Simulate Leak:</strong> Click "Simulate Leak" to create a leak in the pipe network</li>
+                <li><strong>Adjust Flow Speed:</strong> Use the slider to control water flow velocity (1-10 m/s)</li>
+                <li><strong>Monitor Results:</strong> Watch as floaters detect and localize leaks automatically</li>
+                <li><strong>View KPIs:</strong> Track system performance metrics in real-time</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>🎯 Key Features</h3>
+            <ul>
+                <li>Realistic pipe network topology with branches and junctions</li>
+                <li>Physics-based floater movement simulation</li>
+                <li>Acoustic signature generation with leak detection</li>
+                <li>Pressure transient analysis</li>
+                <li>Multi-floater cross-correlation algorithm</li>
+                <li>Automatic leak localization (±2-5m accuracy)</li>
+                <li>Real-time visualization with Canvas 2D rendering</li>
+                <li>Complete KPI tracking and reporting</li>
+                <li>PHP backend for data persistence</li>
+                <li>System activity logging</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>📖 Documentation</h3>
+            <p>For detailed documentation, technical specifications, API endpoints, and troubleshooting guide, please refer to the <strong>README.md</strong> file included in the project directory.</p>
+        </div>
+
+        <div class="info-box" style="background: #e8f5e9; border-left-color: #4CAF50;">
+            <h3>✅ System Status</h3>
+            <p style="color: #2e7d32;"><strong>All systems operational and ready for demonstration!</strong></p>
+            <p style="color: #2e7d32; margin-top: 10px;">The system will automatically deploy 3 floaters and simulate 2 leaks for demonstration purposes.</p>
+        </div>
+    </div>
+</body>
+</html>

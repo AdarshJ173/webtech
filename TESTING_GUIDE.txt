@@ -1,0 +1,187 @@
+================================================================================
+TESTING GUIDE - Junction Splitting Fix
+================================================================================
+
+WHAT WAS FIXED:
+---------------
+1. Progress threshold changed from exact (1.0/0.0) to 2% threshold (0.98/0.02)
+2. Position tolerance increased from 5px to 10px
+3. Added comprehensive debugging console logs
+4. Fixed direction logic for forward/backward movement
+5. Added position rounding for cleaner matching
+
+HOW TO TEST:
+------------
+
+STEP 1: Open Browser Console
+   - Press F12 in your browser
+   - Click on "Console" tab
+   - Keep this open while testing
+
+STEP 2: Refresh the Page
+   - Reload index.html
+   - You should see the dashboard load
+
+STEP 3: Watch Initial Auto-Deployment
+   - System automatically deploys 3 floaters after 2 seconds
+   - Watch the console for messages like:
+     "Floater F1 reached END of pipe P1 at (200, 300)"
+     "=== Floater F1 at junction: (200, 300) from pipe P1 ==="
+     "Total connected pipes found: 1" (or 2 if junction)
+     "*** JUNCTION DETECTED - Splitting floater F1 into 2 branches ***"
+
+STEP 4: Expected Behavior at Junctions
+   Junction N2 (200, 300): P1 splits into P1 + P2
+     - Floater should split into 2 floaters
+     - One continues on P1
+     - Clone goes on P2
+   
+   Junction N3 (400, 300): P1 splits into P1 + P3
+     - Should split again
+   
+   Junction N4 (600, 300): P1 splits into P1 + P4
+     - Should split again
+
+STEP 5: Verify in Visual Display
+   - Watch the pipe network canvas
+   - Green dots (floaters) should multiply at junctions
+   - Count should increase: 1 → 2 → 4 → 8...
+
+STEP 6: Check System Log
+   - Look at the "System Activity Log" panel
+   - Should see messages like:
+     "Floater F1 split → F1.123 at junction"
+
+EXPECTED RESULTS:
+-----------------
+✓ Floater F1 starts at N1 (50, 300)
+✓ Moves along P1 toward N2 (200, 300)
+✓ At N2: Splits into F1 (continues P1) + F1.xxx (goes to P2)
+✓ F1 continues to N3 (400, 300)
+✓ At N3: Splits into F1 (continues P1) + F1.yyy (goes to P3)
+✓ F1 continues to N4 (600, 300)
+✓ At N4: Splits into F1 (continues P1) + F1.zzz (goes to P4)
+✓ Eventually: 1 floater becomes 8+ floaters
+
+CONSOLE OUTPUT EXAMPLES:
+------------------------
+When working correctly, you'll see:
+
+Floater F1 reached END of pipe P1 at (200, 300)
+
+=== Floater F1 at junction: (200, 300) from pipe P1 ===
+  Found connected pipe: P2 (start: 200,300, end: 200,100)
+  Found connected pipe: P1 (start: 200,300, end: 750,300)
+  Total connected pipes found: 2
+  *** JUNCTION DETECTED - Splitting floater F1 into 2 branches ***
+  Created clone: F1.456 on pipe P2
+  Original floater F1 moved to pipe P1, progress: 0
+=== End junction handling ===
+
+TROUBLESHOOTING:
+----------------
+
+IF FLOATERS DON'T SPLIT:
+→ Check console: Are junctions being reached?
+→ Look for "Total connected pipes found: 0 or 1"
+→ If 0: Position matching issue
+→ If 1: Only one pipe connected (might be at edge)
+
+IF CONSOLE SHOWS "Total connected pipes found: 0":
+→ Position tolerance may need adjustment
+→ Verify pipe coordinates match node coordinates
+→ Check that pipes actually connect at that position
+
+IF FLOATERS DISAPPEAR:
+→ Check for "reached network end" messages
+→ Battery might be depleted (check battery %)
+→ Status changed to 'reached_end' or 'depleted'
+
+IF TOO MANY FLOATERS:
+→ System has 50 floater limit
+→ Old floaters auto-cleanup after becoming inactive
+→ This is normal behavior to prevent freezing
+
+PERFORMANCE NOTES:
+------------------
+- With splitting: 1 floater can become 50+ very quickly
+- System limits to 50 active floaters maximum
+- Inactive floaters cleaned up automatically
+- If browser slows: Reset system and deploy fewer initial floaters
+
+MANUAL TESTING:
+---------------
+1. Click "Reset System" to clear all
+2. Click "Deploy New Floater" ONCE
+3. Watch it travel to first junction (N2)
+4. Observe if it splits into 2 floaters
+5. Continue watching as they reach more junctions
+
+WHAT TO LOOK FOR:
+-----------------
+✓ Green dots (floaters) multiplying at orange dots (nodes)
+✓ Console logs showing "JUNCTION DETECTED"
+✓ System log showing "split →" messages
+✓ Floater count increasing in Active Floaters panel
+✓ Multiple floaters visible on different pipes
+
+SUCCESS CRITERIA:
+-----------------
+✓ Single deployed floater splits at N2
+✓ Splits again at N3 and N4
+✓ Console shows "JUNCTION DETECTED" messages
+✓ Visual shows multiple green dots
+✓ System log shows split events
+✓ Floaters travel through all pipe branches
+
+KNOWN BEHAVIORS:
+----------------
+- Floaters move at flow speed (default 5 m/s)
+- Battery drains slowly (0.005% per frame)
+- Progress threshold is 2% (triggers at 0.98 or 0.02)
+- Position tolerance is 10 pixels
+- Maximum 50 active floaters at once
+- Inactive floaters kept for history (last 20)
+
+DEBUGGING COMMANDS:
+-------------------
+In browser console, type:
+
+// See all floaters
+waterNetwork.floaters
+
+// See active floaters only
+waterNetwork.floaters.filter(f => f.status === 'active')
+
+// See floater count
+waterNetwork.floaters.length
+
+// See all pipes
+waterNetwork.pipes
+
+// See all nodes
+waterNetwork.nodes
+
+// Get debug info
+window.debugInfo()
+
+FILE CHANGES:
+-------------
+Modified: simulation.js
+  - Line 133-147: Progress threshold (2% instead of exact)
+  - Line 152-201: Enhanced handleFloaterAtNode with logging
+  - Line 153: Tolerance increased to 10px
+  - Added console.log statements throughout
+
+REVERT IF NEEDED:
+-----------------
+To disable verbose logging:
+1. Open simulation.js
+2. Comment out all console.log() lines
+3. Or set: const DEBUG = false; at top and wrap logs in if(DEBUG)
+
+================================================================================
+Version: 1.0.2
+Date: October 13, 2025
+Status: Debugging Enabled ✓
+================================================================================

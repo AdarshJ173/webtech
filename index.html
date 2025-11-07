@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Acoustic Swarm - Urban Water Leak Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌊 Smart Acoustic Swarm - Urban Water Leak Detection</h1>
+            <div class="header-info">
+                <span id="system-time">System Time: --:--:--</span>
+                <span id="system-status" class="status-active">System Active</span>
+            </div>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <div class="main-grid">
+            
+            <!-- Left Panel - Pipe Network Visualization -->
+            <div class="panel network-panel">
+                <h2>📍 Pipe Network & Floater Positions</h2>
+                <div class="canvas-container">
+                    <canvas id="pipeNetwork" width="800" height="600"></canvas>
+                </div>
+                <div class="network-controls">
+                    <button id="deployFloater" class="btn btn-primary">Deploy New Floater</button>
+                    <button id="simulateLeak" class="btn btn-warning">Simulate Leak</button>
+                    <button id="resetSimulation" class="btn btn-secondary">Reset System</button>
+                    <label>
+                        Flow Speed: <input type="range" id="flowSpeed" min="1" max="10" value="5">
+                        <span id="flowSpeedValue">5</span> m/s
+                    </label>
+                </div>
+                <div class="legend">
+                    <h3>Legend:</h3>
+                    <div class="legend-item"><span class="color-box" style="background: #2196F3;"></span> Water Pipe</div>
+                    <div class="legend-item"><span class="color-box" style="background: #4CAF50;"></span> Floater Probe</div>
+                    <div class="legend-item"><span class="color-box" style="background: #FF9800;"></span> Gateway/Node</div>
+                    <div class="legend-item"><span class="color-box" style="background: #F44336;"></span> Detected Leak</div>
+                    <div class="legend-item"><span class="color-box" style="background: #9C27B0;"></span> Valve</div>
+                </div>
+            </div>
+
+            <!-- Right Top Panel - Floater Status -->
+            <div class="panel floater-panel">
+                <h2>🎯 Active Floaters Status</h2>
+                <div id="floaterList" class="floater-list">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <!-- Right Bottom Panel - Acoustic Data -->
+            <div class="panel acoustic-panel">
+                <h2>🎵 Acoustic Signatures</h2>
+                <div class="acoustic-container">
+                    <canvas id="acousticChart" width="400" height="200"></canvas>
+                </div>
+                <div class="acoustic-info">
+                    <p><strong>Current Analysis:</strong> <span id="acousticStatus">Monitoring...</span></p>
+                    <p><strong>Anomaly Score:</strong> <span id="anomalyScore">0.00</span></p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Section - Leak Detection & Analytics -->
+        <div class="bottom-section">
+            
+            <!-- Leak Detection Results -->
+            <div class="panel leak-detection-panel">
+                <h2>⚠️ Leak Detection Results</h2>
+                <div id="leakResults" class="leak-results">
+                    <p class="no-data">No leaks detected. System monitoring...</p>
+                </div>
+            </div>
+
+            <!-- KPI Metrics -->
+            <div class="panel kpi-panel">
+                <h2>📊 Key Performance Indicators</h2>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <h3>Localization Accuracy</h3>
+                        <div class="kpi-value" id="kpi-accuracy">± 2.3 m</div>
+                        <div class="kpi-label">Average Error</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Leaks Detected</h3>
+                        <div class="kpi-value" id="kpi-leaks">0</div>
+                        <div class="kpi-label">This Month</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>NRW Reduction</h3>
+                        <div class="kpi-value" id="kpi-nrw">0%</div>
+                        <div class="kpi-label">From Baseline</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Cost Efficiency</h3>
+                        <div class="kpi-value" id="kpi-cost">$0</div>
+                        <div class="kpi-label">Per km Inspected</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Active Floaters</h3>
+                        <div class="kpi-value" id="kpi-floaters">0</div>
+                        <div class="kpi-label">Currently Deployed</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>System Uptime</h3>
+                        <div class="kpi-value" id="kpi-uptime">100%</div>
+                        <div class="kpi-label">Last 30 Days</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Logs -->
+            <div class="panel log-panel">
+                <h2>📝 System Activity Log</h2>
+                <div id="systemLog" class="system-log">
+                    <div class="log-entry log-info">
+                        <span class="log-time">00:00:00</span>
+                        <span class="log-message">System initialized successfully</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Pressure Transient Graph -->
+        <div class="panel pressure-panel">
+            <h2>📈 Pressure Transient Analysis</h2>
+            <div class="pressure-container">
+                <canvas id="pressureChart" width="1200" height="300"></canvas>
+            </div>
+            <div class="pressure-info">
+                <p><strong>Average Pressure:</strong> <span id="avgPressure">4.2</span> bar</p>
+                <p><strong>Transient Events:</strong> <span id="transientEvents">0</span></p>
+                <p><strong>Status:</strong> <span id="pressureStatus" class="status-normal">Normal</span></p>
+            </div>
+        </div>
+
+        <!-- Cross-Correlation Analysis -->
+        <div class="panel correlation-panel">
+            <h2>🔗 Cross-Correlation Analysis</h2>
+            <div class="correlation-container">
+                <canvas id="correlationChart" width="1200" height="250"></canvas>
+            </div>
+            <div class="correlation-info">
+                <p><strong>Correlation Method:</strong> Time Delay Cross-Correlation (TDCC)</p>
+                <p><strong>Peak Correlation:</strong> <span id="peakCorrelation">0.00</span></p>
+                <p><strong>Time Delay:</strong> <span id="timeDelay">0</span> ms</p>
+                <p><strong>Estimated Distance:</strong> <span id="estimatedDistance">--</span> m</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="simulation.js"></script>
+    <script src="visualization.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
